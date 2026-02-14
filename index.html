@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Sana Özel 💖</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+margin:0;
+background:black;
+overflow:hidden;
+font-family:'Poppins',sans-serif;
+color:white;
+text-align:center;
+}
+
+/* ---------------- FILM SERIDI ---------------- */
+
+.film-container{
+position:fixed;
+width:100%;
+height:100%;
+overflow:hidden;
+z-index:-2;
+display:flex;
+align-items:center;
+}
+
+.film-row{
+display:flex;
+animation:scroll 40s linear infinite;
+opacity:.4;
+}
+
+.film-row img{
+height:220px;
+margin:0 25px;
+border-radius:15px;
+}
+
+@keyframes scroll{
+0%{transform:translateX(0)}
+100%{transform:translateX(-50%)}
+}
+
+/* ---------------- KARARMA ---------------- */
+
+#overlay{
+position:fixed;
+width:100%;
+height:100%;
+background:black;
+opacity:0;
+transition:2s;
+z-index:2;
+pointer-events:none;
+}
+
+/* ---------------- YAVAS DUSEN FOTO ---------------- */
+
+.dropPhoto{
+position:fixed;
+top:-200px;
+width:170px;
+border-radius:20px;
+opacity:0;
+animation:photoSlowFall linear forwards;
+}
+
+@keyframes photoSlowFall{
+0%{
+transform:translateY(0) rotate(-8deg);
+opacity:0;
+}
+10%{opacity:1;}
+100%{
+transform:translateY(120vh) rotate(8deg);
+opacity:0;
+}
+}
+
+/* ---------------- CICEK ---------------- */
+
+.flower{
+position:fixed;
+top:-20px;
+font-size:20px;
+animation:fall linear forwards;
+}
+
+@keyframes fall{
+0%{transform:translateY(0)}
+100%{transform:translateY(110vh)}
+}
+
+/* ---------------- SCREEN ---------------- */
+
+.screen{
+position:absolute;
+width:100%;
+height:100%;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+transition:1.5s;
+z-index:3;
+}
+
+button{
+padding:12px 30px;
+border:none;
+border-radius:30px;
+margin:15px;
+font-size:18px;
+cursor:pointer;
+background:#ff2e63;
+color:white;
+transition:.3s;
+}
+
+button:hover{transform:scale(1.1)}
+
+input{
+padding:12px;
+border-radius:25px;
+border:none;
+text-align:center;
+font-size:16px;
+width:220px;
+}
+
+.extra{
+opacity:0;
+transition:1s;
+}
+
+.letter{
+max-width:700px;
+line-height:1.8;
+font-size:18px;
+margin-top:25px;
+opacity:0;
+animation:fadeIn 3s forwards;
+}
+
+@keyframes fadeIn{
+to{opacity:1}
+}
+</style>
+</head>
+
+<body>
+
+<!-- TEK MUZIK -->
+<audio id="m1" src="muzik.mp3" loop></audio>
+
+<div class="film-container">
+<div class="film-row" id="filmRow"></div>
+</div>
+
+<div id="overlay"></div>
+
+<!-- INTRO -->
+<div class="screen" id="intro">
+<h1>Benimle sadece sana özel bir deneyime var mısın? 💕</h1>
+<button onclick="basla()">Hazırım</button>
+</div>
+
+<!-- LOGIN -->
+<div class="screen" id="login" style="opacity:0;pointer-events:none;">
+<h2>Hayatımın en güzel başlangıcı...</h2>
+<h2>Ne zamandı sence...</h2>
+<input type="password" id="pass">
+<button onclick="giris()">Giriş Yap</button>
+</div>
+
+<!-- ASK -->
+<div class="screen" id="ask" style="opacity:0;pointer-events:none;">
+<h2>Benimle birlikte olur musun? 💖</h2>
+<div class="extra" id="extra">Bir ömür boyu...</div>
+<button id="yes" onclick="evet()">EVET 💘</button>
+<button id="no" onclick="hayir()">HAYIR 😏</button>
+</div>
+
+<script>
+
+/* ---------------- FOTO SERIDI ---------------- */
+
+let filmRow=document.getElementById("filmRow")
+for(let i=1;i<=18;i++){
+filmRow.innerHTML+=`<img src="Nehir${i}.jpeg">`
+}
+filmRow.innerHTML+=filmRow.innerHTML
+
+/* ---------------- MUZIK ---------------- */
+
+let m1=document.getElementById("m1")
+m1.volume=.4
+
+window.addEventListener("click",()=>{
+m1.play().catch(()=>{})
+},{once:true})
+
+/* ---------------- BASLA ---------------- */
+
+function basla(){
+document.getElementById("intro").style.opacity="0"
+setTimeout(()=>{
+document.getElementById("login").style.opacity="1"
+document.getElementById("login").style.pointerEvents="all"
+},1200)
+}
+
+/* ---------------- GIRIS ---------------- */
+
+function giris(){
+if(document.getElementById("pass").value==="31.01.2026"){
+
+let overlay=document.getElementById("overlay")
+overlay.style.opacity="1"
+
+setTimeout(()=>{
+overlay.style.opacity="0"
+filmRow.style.opacity="0"
+photoRain()
+},2000)
+
+document.getElementById("login").style.opacity="0"
+document.getElementById("login").style.pointerEvents="none"
+
+setTimeout(()=>{
+document.getElementById("ask").style.opacity="1"
+document.getElementById("ask").style.pointerEvents="all"
+},4000)
+
+}else{
+alert("Yanlış ❤️")
+}
+}
+
+/* ---------------- FOTO & CICEK YAGMURU ---------------- */
+
+
+/* ---------------- HAYIR ---------------- */
+
+let noCount=0
+function hayir(){
+noCount++
+if(noCount==1){
+document.getElementById("extra").style.opacity="1"
+}
+document.getElementById("yes").style.transform="scale("+(1+noCount*.3)+")"
+if(noCount>=3){
+document.getElementById("no").style.display="none"
+}
+}
+
+/* ---------------- EVET ---------------- */
+
+function evet(){
+
+for(let i=0;i<120;i++){
+let c=document.createElement("div")
+c.className="flower"
+c.innerHTML="💖"
+c.style.left=Math.random()*100+"%"
+c.style.animationDuration="3s"
+document.body.appendChild(c)
+}
+
+document.getElementById("ask").innerHTML=`
+
+<h1 style="font-size:48px;margin-bottom:20px;">
+SENİ ÇOK SEVİYORUM SEVGİLİM 💖
+</h1>
+
+<div class="letter">
+Hayatımın en güzel tesadüfü sensin.  
+Seninle geçen her saniye, kalbimin en huzurlu köşesinde saklı.  
+Gülüşün karanlık günlerimi aydınlatan ışık gibi.  
+
+İyi ki varsın.  
+İyi ki benimlesin.  
+Ve ben her şeye rağmen, her zaman,  
+bir ömür boyu seni sevmeye hazırım. 💖
+</div>
+`
+}
+
+</script>
+
+</body>
+</html>
